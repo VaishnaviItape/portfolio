@@ -1,239 +1,217 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight, Copy, Check, Mail, Phone, MapPin } from 'lucide-react';
 import { profile } from '../data/profile';
-import { Mail, Phone, MapPin, Send, MessageSquare, ArrowRight } from 'lucide-react';
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
+
   return (
-    <section id="contact" className="contact-editorial">
-      <div className="contact-container">
-        <div className="contact-header">
-          <span className="section-tag">Contact</span>
-          <h2>Let's build something <span className="gradient-text">extraordinary</span> together.</h2>
-          <p>Whether you have a question or just want to say hi, my inbox is always open.</p>
-        </div>
+    <section id="contact" className="section-block contact-wrap">
+      <div className="wrap">
+        <motion.div
+          className="contact-pastel-card"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
+          <div className="cp-left">
+            <span className="cp-pill">Let’s Connect</span>
+            <h2>Have a role or project in mind?</h2>
+            <p>
+              I’m actively open to Software Engineer and Full Stack Developer roles. Drop me a message — I’d love to chat about how I can contribute to your team.
+            </p>
 
-        <div className="contact-grid">
-          {/* Contact Info Cards */}
-          <motion.div
-            className="contact-info"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <div className="info-card-premium">
-              <div className="info-icon bg-blue">
-                <Mail size={24} />
-              </div>
-              <div className="info-details">
-                <span>Email me at</span>
-                <h4>{profile.email}</h4>
-              </div>
-            </div>
-
-            <div className="info-card-premium">
-              <div className="info-icon bg-rose">
-                <MessageSquare size={24} />
-              </div>
-              <div className="info-details">
-                <span>Let's chat</span>
-                <h4>{profile.phone}</h4>
-              </div>
-            </div>
-
-            <div className="info-card-premium">
-              <div className="info-icon bg-indigo">
-                <MapPin size={24} />
-              </div>
-              <div className="info-details">
-                <span>Based in</span>
-                <h4>{profile.location}</h4>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Contact CTA */}
-          <motion.div
-            className="contact-cta-box"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <div className="cta-content">
-              <h3>Have a specific project in mind?</h3>
-              <p>I specialize in building custom web solutions from the ground up.</p>
-
-              <a href={`mailto:${profile.email}`} className="btn-primary-large">
-                Send a Message <Send size={20} />
+            <div className="cp-actions">
+              <a href={`mailto:${profile.email}`} className="btn-warm">
+                <Mail size={16} /> Send an Email
               </a>
+              <button type="button" className="btn-soft" onClick={handleCopy}>
+                {copied ? <Check size={16} /> : <Copy size={16} />}
+                {copied ? 'Email Copied!' : 'Copy Email'}
+              </button>
+            </div>
+          </div>
+
+          <div className="cp-right">
+            <a href={`mailto:${profile.email}`} className="cp-item">
+              <span className="cp-icon"><Mail size={18} /></span>
+              <div>
+                <small>Email</small>
+                <strong>{profile.email}</strong>
+              </div>
+            </a>
+
+            <a href={`tel:${profile.phoneHref}`} className="cp-item">
+              <span className="cp-icon"><Phone size={18} /></span>
+              <div>
+                <small>Phone</small>
+                <strong>{profile.phone}</strong>
+              </div>
+            </a>
+
+            <div className="cp-item">
+              <span className="cp-icon"><MapPin size={18} /></span>
+              <div>
+                <small>Location</small>
+                <strong>{profile.location}</strong>
+              </div>
             </div>
 
-            <div className="cta-footer">
-              <p>Current Availability: <span>Available for Hire</span></p>
+            <div className="cp-socials">
+              <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <ArrowUpRight size={14} />
+              </a>
+              <a href={profile.social.github} target="_blank" rel="noopener noreferrer">
+                GitHub <ArrowUpRight size={14} />
+              </a>
+              {profile.social.leetcode && (
+                <a href={profile.social.leetcode} target="_blank" rel="noopener noreferrer">
+                  LeetCode <ArrowUpRight size={14} />
+                </a>
+              )}
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
 
       <style>{`
-                .contact-editorial {
-                    padding: 10rem 6%;
-                    background: var(--secondary);
-                    color: white;
-                    position: relative;
-                    overflow: hidden;
-                }
+        .contact-wrap {
+          padding-top: 2rem;
+          padding-bottom: 5rem;
+        }
 
-                .contact-container {
-                    max-width: 1200px;
-                    margin: 0 auto;
-                    position: relative;
-                    z-index: 10;
-                }
+        .contact-pastel-card {
+          background: linear-gradient(135deg, var(--pastel-peach) 0%, var(--pastel-blush) 100%);
+          color: var(--ink);
+          border-radius: var(--radius-lg);
+          padding: 3.25rem;
+          display: grid;
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+          gap: 3rem;
+          align-items: center;
+        }
 
-                .contact-header {
-                    text-align: center;
-                    max-width: 800px;
-                    margin: 0 auto 6rem;
-                }
+        .cp-pill {
+          display: inline-block;
+          padding: 0.32rem 0.9rem;
+          border-radius: var(--radius-pill);
+          background: rgba(255, 255, 255, 0.72);
+          color: var(--pastel-peach-ink);
+          font-size: 0.78rem;
+          font-weight: 700;
+          margin-bottom: 1rem;
+        }
 
-                .contact-header h2 {
-                    font-size: clamp(2.5rem, 5vw, 4rem);
-                    margin: 1.5rem 0;
-                    color: white;
-                }
+        [data-theme='dark'] .cp-pill {
+          background: rgba(255, 255, 255, 0.14);
+        }
 
-                .contact-header p {
-                    font-size: 1.25rem;
-                    color: var(--text-soft);
-                }
+        .cp-left h2 {
+          font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+          margin-bottom: 0.9rem;
+          line-height: 1.12;
+        }
 
-                .contact-grid {
-                    display: grid;
-                    grid-template-columns: 1fr 1.2fr;
-                    gap: 4rem;
-                }
+        .cp-left p {
+          color: var(--ink-secondary);
+          font-size: 1rem;
+          max-width: 48ch;
+          margin-bottom: 1.8rem;
+        }
 
-                .contact-info {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 1.5rem;
-                }
+        .cp-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.8rem;
+        }
 
-                .info-card-premium {
-                    background: rgba(255, 255, 255, 0.05);
-                    border: 1px solid rgba(255, 255, 255, 0.1);
-                    padding: 2rem;
-                    border-radius: var(--radius-md);
-                    display: flex;
-                    align-items: center;
-                    gap: 1.5rem;
-                    transition: var(--transition-smooth);
-                }
+        .cp-right {
+          background: rgba(255, 255, 255, 0.72);
+          border-radius: var(--radius-md);
+          padding: 1.5rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
 
-                .info-card-premium:hover {
-                    background: rgba(255, 255, 255, 0.1);
-                    transform: translateX(10px);
-                }
+        [data-theme='dark'] .cp-right {
+          background: rgba(24, 20, 21, 0.65);
+        }
 
-                .info-icon {
-                    width: 56px;
-                    height: 56px;
-                    border-radius: 14px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
+        .cp-item {
+          display: flex;
+          align-items: center;
+          gap: 0.9rem;
+          color: var(--ink);
+        }
 
-                .bg-blue { background: #3b82f6; }
-                .bg-rose { background: #f43f5e; }
-                .bg-indigo { background: #6366f1; }
+        .cp-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: var(--surface);
+          color: var(--accent);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
 
-                .info-details span {
-                    font-size: 0.8rem;
-                    color: var(--text-soft);
-                    text-transform: uppercase;
-                    letter-spacing: 0.1em;
-                    font-weight: 700;
-                    margin-bottom: 0.25rem;
-                    display: block;
-                }
+        .cp-item small {
+          display: block;
+          font-size: 0.72rem;
+          font-weight: 700;
+          color: var(--ink-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
 
-                .info-details h4 {
-                    font-size: 1.25rem;
-                    font-weight: 600;
-                }
+        .cp-item strong {
+          font-size: 0.92rem;
+          word-break: break-word;
+        }
 
-                .contact-cta-box {
-                    background: white;
-                    color: var(--text-main);
-                    padding: 4rem;
-                    border-radius: var(--radius-lg);
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-between;
-                }
+        .cp-socials {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem 1.25rem;
+          padding-top: 0.85rem;
+          border-top: 1px solid var(--line);
+          font-size: 0.88rem;
+          font-weight: 700;
+        }
 
-                .cta-content h3 {
-                    font-size: 2rem;
-                    margin-bottom: 1.5rem;
-                }
+        .cp-socials a {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.25rem;
+          color: var(--ink);
+        }
 
-                .cta-content p {
-                    font-size: 1.1rem;
-                    color: var(--text-muted);
-                    margin-bottom: 3rem;
-                    line-height: 1.6;
-                }
+        .cp-socials a:hover {
+          color: var(--accent);
+        }
 
-                .btn-primary-large {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 1rem;
-                    padding: 1.25rem 3rem;
-                    background: var(--primary);
-                    color: white;
-                    border-radius: 50px;
-                    font-weight: 700;
-                    font-size: 1.1rem;
-                    transition: var(--transition-smooth);
-                    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-                }
-
-                .btn-primary-large:hover {
-                    background: var(--secondary);
-                    transform: translateY(-5px);
-                    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
-                }
-
-                .cta-footer {
-                    margin-top: 4rem;
-                    padding-top: 2rem;
-                    border-top: 1px solid var(--border);
-                }
-
-                .cta-footer p {
-                    font-weight: 600;
-                    color: var(--text-muted);
-                }
-
-                .cta-footer span {
-                    color: #10b981;
-                    margin-left: 0.5rem;
-                }
-
-                @media (max-width: 900px) {
-                    .contact-grid {
-                        grid-template-columns: 1fr;
-                    }
-                    .contact-cta-box {
-                        padding: 2.5rem;
-                    }
-                    .contact-header h2 { font-size: 2rem; }
-                }
-            `}</style>
+        @media (max-width: 900px) {
+          .contact-pastel-card {
+            grid-template-columns: 1fr;
+            padding: 2rem;
+            gap: 2rem;
+          }
+        }
+      `}</style>
     </section>
   );
 };

@@ -1,161 +1,108 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
-import { Terminal, Layout, Globe } from 'lucide-react';
+
+const tileTints = [
+  { bg: 'var(--pastel-peach)', color: 'var(--pastel-peach-ink)' },
+  { bg: 'var(--pastel-blush)', color: 'var(--pastel-blush-ink)' },
+  { bg: 'var(--pastel-sky)', color: 'var(--pastel-sky-ink)' },
+  { bg: 'var(--pastel-mint)', color: 'var(--pastel-mint-ink)' },
+  { bg: 'var(--pastel-lavender)', color: 'var(--pastel-lavender-ink)' },
+];
 
 const Skills = () => {
-  const skillGroups = [
-    {
-      title: "Frontend Mastery",
-      icon: <Layout className="text-primary" />,
-      skills: profile.skills.filter(s => ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind', 'Material UI'].includes(s)),
-      desc: "Crafting beautiful and responsive user interfaces."
-    },
-    {
-      title: "Performance & Tools",
-      icon: <Terminal className="text-accent" />,
-      skills: ['Git', 'GitHub', 'VS Code', 'Vite', 'Webpack'],
-      desc: "Optimizing code and using industry-standard tools."
-    },
-    {
-      title: "Creative Design",
-      icon: <Globe className="text-primary" />,
-      skills: ['Figma', 'UI/UX Design', 'Responsive Design', 'Accessibility'],
-      desc: "Bridging the gap between design and code."
-    }
-  ];
-
   return (
-    <section id="skills" className="skills-editorial">
-      <div className="section-header">
-        <span className="section-tag">Expertise</span>
-        <h2>Technical <span className="gradient-text">Skills</span></h2>
-        <p>A comprehensive toolkit of technologies I use to bring ideas to life.</p>
-      </div>
+    <section id="skills" className="section-block">
+      <div className="wrap">
+        <div className="skills-head">
+          <span className="section-label lavender">Skills &amp; Tools</span>
+          <h2 className="section-title">What I work with</h2>
+          <p className="section-sub">
+            A balanced full-stack toolkit covering web, mobile, UI systems, APIs, databases, testing, and deployment.
+          </p>
+        </div>
 
-      <div className="skills-grid">
-        {skillGroups.map((group, idx) => (
-          <motion.div
-            key={group.title}
-            className="skill-card-premium"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            viewport={{ once: true }}
-          >
-            <div className="card-header">
-              <div className="icon-box">
-                {group.icon}
-              </div>
-              <h3>{group.title}</h3>
-            </div>
-            <p className="card-desc">{group.desc}</p>
-            <div className="skill-pills">
-              {group.skills.map(skill => (
-                <span key={skill} className="skill-pill-item">{skill}</span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+        <div className="pastel-skills-grid">
+          {profile.skillGroups.map((group, idx) => {
+            const tint = tileTints[idx % tileTints.length];
+            return (
+              <motion.div
+                key={group.key}
+                className="ps-card"
+                style={{ background: tint.bg, color: tint.color }}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                viewport={{ once: true }}
+              >
+                <h3>{group.title}</h3>
+                <p>{group.desc}</p>
+                <div className="ps-pills">
+                  {group.skills.map((skill) => (
+                    <span key={skill} className="ps-pill">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
 
       <style>{`
-                .skills-editorial {
-                    padding: 8rem 6%;
-                    background: var(--bg-soft);
-                    position: relative;
-                }
+        .skills-head {
+          margin-bottom: 2.5rem;
+        }
 
-                .skills-grid {
-                    display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-                    gap: 2rem;
-                    max-width: 1200px;
-                    margin: 0 auto;
-                }
+        .pastel-skills-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+          gap: 1.25rem;
+        }
 
-                .skill-card-premium {
-                    background: var(--bg-card);
-                    padding: 2.5rem;
-                    border-radius: var(--radius-lg);
-                    border: 1px solid var(--border-light);
-                    transition: var(--transition-smooth);
-                }
+        .ps-card {
+          border-radius: var(--radius-lg);
+          padding: 1.75rem;
+          transition: transform 0.25s var(--ease);
+        }
 
-                .skill-card-premium:hover {
-                    box-shadow: var(--shadow-xl);
-                    transform: translateY(-5px);
-                    border-color: var(--primary);
-                }
+        .ps-card:hover {
+          transform: translateY(-3px);
+        }
 
-                .card-header {
-                    display: flex;
-                    align-items: center;
-                    gap: 1.25rem;
-                    margin-bottom: 1.5rem;
-                }
+        .ps-card h3 {
+          color: inherit;
+          font-size: 1.2rem;
+          margin-bottom: 0.4rem;
+        }
 
-                .icon-box {
-                    width: 48px;
-                    height: 48px;
-                    background: var(--bg-soft);
-                    border-radius: 12px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: var(--transition-fast);
-                }
+        .ps-card p {
+          font-size: 0.88rem;
+          opacity: 0.88;
+          margin-bottom: 1.25rem;
+          line-height: 1.5;
+        }
 
-                .skill-card-premium:hover .icon-box {
-                    background: var(--primary);
-                    color: white;
-                }
+        .ps-pills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.45rem;
+        }
 
-                .skill-card-premium:hover .icon-box svg {
-                    color: white;
-                }
+        .ps-pill {
+          font-size: 0.8rem;
+          font-weight: 600;
+          padding: 0.34rem 0.78rem;
+          border-radius: var(--radius-pill);
+          background: rgba(255, 255, 255, 0.72);
+          color: inherit;
+        }
 
-                .card-header h3 {
-                    font-size: 1.5rem;
-                    letter-spacing: -0.02em;
-                }
-
-                .card-desc {
-                    color: var(--text-muted);
-                    font-size: 0.95rem;
-                    margin-bottom: 2rem;
-                    line-height: 1.6;
-                }
-
-                .skill-pills {
-                    display: flex;
-                    flex-wrap: wrap;
-                    gap: 0.75rem;
-                }
-
-                .skill-pill-item {
-                    font-size: 0.85rem;
-                    font-weight: 600;
-                    padding: 0.4rem 1rem;
-                    background: var(--bg-soft);
-                    color: var(--text-main);
-                    border-radius: 50px;
-                    border: 1px solid var(--border-light);
-                    transition: var(--transition-fast);
-                }
-
-                .skill-pill-item:hover {
-                    background: var(--primary);
-                    color: white;
-                    border-color: var(--primary);
-                }
-
-                @media (max-width: 768px) {
-                    .skills-grid {
-                        grid-template-columns: 1fr;
-                    }
-                }
-            `}</style>
+        [data-theme='dark'] .ps-pill {
+          background: rgba(255, 255, 255, 0.12);
+        }
+      `}</style>
     </section>
   );
 };

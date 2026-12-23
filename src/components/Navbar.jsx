@@ -1,310 +1,331 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Home, Briefcase, User, Cpu, MessageSquare } from 'lucide-react';
+import { Menu, X, Sun, Moon, Search, FileText } from 'lucide-react';
+import { profile } from '../data/profile';
 
-const Navbar = () => {
+const Navbar = ({ isDark, onToggleTheme, onOpenResume, onOpenPalette }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = !isDark;
-    setIsDark(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme ? 'dark' : 'light');
-  };
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
 
   const navLinks = [
-    { name: 'Intro', href: '#home', icon: <Home size={20} /> },
-    { name: 'Work', href: '#projects', icon: <Briefcase size={20} /> },
-    { name: 'About', href: '#about', icon: <User size={20} /> },
-    { name: 'Skills', href: '#skills', icon: <Cpu size={20} /> },
-    { name: 'Contact', href: '#contact', icon: <MessageSquare size={20} /> },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Contact', href: '#contact' },
   ];
+
+  const handleResumeClick = (e) => {
+    if (!profile.resumeUrl) {
+      e.preventDefault();
+      onOpenResume();
+    }
+  };
 
   return (
     <>
-      <nav className={`nav-editorial ${scrolled ? 'scrolled' : ''}`}>
-        <div className="nav-wrapper">
-          <a href="#home" className="nav-logo-premium">
-            V. <span className="logo-thin">ITAPE</span>
+      <header className={`pastel-header ${scrolled ? 'scrolled' : ''}`}>
+        <div className="wrap ph-inner">
+          <a href="#home" className="ph-brand">
+            <span className="ph-avatar" aria-hidden="true">{profile.initials}</span>
+            <span className="ph-name">Vaishnavi Itape</span>
           </a>
 
-          <div className="nav-links-editorial">
+          <nav className="ph-nav" aria-label="Primary navigation">
             {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className="nav-link-item">
+              <a key={link.name} href={link.href} className="ph-link">
                 {link.name}
               </a>
             ))}
+          </nav>
+
+          <div className="ph-actions">
+            <button
+              type="button"
+              className="ph-icon-btn"
+              onClick={onOpenPalette}
+              aria-label="Quick search"
+              title="Quick jump (Ctrl+K)"
+            >
+              <Search size={17} />
+            </button>
 
             <button
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
+              type="button"
+              className="ph-icon-btn"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Light mode' : 'Dark mode'}
             >
-              {isDark ? <Sun size={20} /> : <Moon size={20} />}
+              {isDark ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
-            <a href="#contact" className="nav-btn-highlight">Let's Talk</a>
-          </div>
+            <a
+              href={profile.resumeUrl || '#resume'}
+              download={profile.resumeUrl ? true : undefined}
+              onClick={handleResumeClick}
+              className="ph-resume-btn"
+            >
+              <FileText size={15} />
+              Resume
+            </a>
 
-          <div className="mobile-actions">
-            <button className="theme-toggle" onClick={toggleTheme}>
-              {isDark ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-            <button className="nav-mobile-trigger" onClick={() => setIsOpen(true)}>
-              <Menu size={24} />
+            <button
+              type="button"
+              className="ph-icon-btn ph-burger"
+              onClick={() => setIsOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
             </button>
           </div>
         </div>
-      </nav>
-
-      {/* Mobile Bottom Navigation (Native App Style) */}
-      <div className="mobile-bottom-nav">
-        {navLinks.map((link) => (
-          <a key={link.name} href={link.href} className="bottom-nav-item">
-            {link.icon}
-            <span>{link.name}</span>
-          </a>
-        ))}
-      </div>
+      </header>
 
       {/* Mobile Drawer */}
-      <div className={`nav-drawer-editorial ${isOpen ? 'active' : ''}`}>
-        <div className="drawer-header">
-          <span className="drawer-logo">V. ITAPE</span>
-          <div className="drawer-controls">
-            <button onClick={() => setIsOpen(false)} className="close-btn"><X size={32} /></button>
-          </div>
+      <div
+        className={`ph-drawer ${isOpen ? 'open' : ''}`}
+        role="dialog"
+        aria-modal={isOpen}
+        aria-label="Mobile menu"
+      >
+        <div className="ph-drawer-top">
+          <span className="ph-name">Vaishnavi Itape</span>
+          <button
+            type="button"
+            className="ph-icon-btn"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close menu"
+          >
+            <X size={20} />
+          </button>
         </div>
-        <div className="drawer-links">
+
+        <nav className="ph-drawer-links">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-            >
+            <a key={link.name} href={link.href} onClick={() => setIsOpen(false)}>
               {link.name}
             </a>
           ))}
-          <a href="#contact" className="drawer-cta" onClick={() => setIsOpen(false)}>Start a Project</a>
+        </nav>
+
+        <div className="ph-drawer-foot">
+          <button
+            type="button"
+            className="btn-warm"
+            style={{ width: '100%', justifyContent: 'center' }}
+            onClick={() => {
+              setIsOpen(false);
+              onOpenResume();
+            }}
+          >
+            <FileText size={16} /> View / Print Resume
+          </button>
+          <a href={`mailto:${profile.email}`} className="ph-drawer-mail">
+            {profile.email}
+          </a>
         </div>
       </div>
 
-      {isOpen && <div className="backdrop" onClick={() => setIsOpen(false)}></div>}
-
       <style>{`
-        .nav-editorial {
-          position: fixed;
+        .pastel-header {
+          position: sticky;
           top: 0;
-          left: 0;
-          width: 100%;
-          z-index: 1000;
-          padding: 2.5rem 6%;
-          transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+          z-index: 900;
+          background: var(--bg);
+          transition: background-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .nav-editorial.scrolled {
-          padding: 1.25rem 6%;
-          background: var(--bg-body);
-          backdrop-filter: blur(20px);
-          border-bottom: 1px solid var(--border-light);
-          box-shadow: var(--shadow-sm);
+        .pastel-header.scrolled {
+          background: color-mix(in srgb, var(--bg) 92%, transparent);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--line);
         }
 
-        .nav-wrapper {
-          max-width: 1400px;
-          margin: 0 auto;
+        .ph-inner {
+          height: 76px;
           display: flex;
+          align-items: center;
           justify-content: space-between;
+          gap: 1.5rem;
+        }
+
+        .ph-brand {
+          display: inline-flex;
           align-items: center;
+          gap: 0.65rem;
         }
 
-        .nav-logo-premium {
-          font-family: 'Outfit', sans-serif;
-          font-size: 1.5rem;
-          font-weight: 800;
-          color: var(--text-main);
-          text-decoration: none;
-          letter-spacing: -0.5px;
-        }
-
-        .logo-thin {
-          font-weight: 300;
-          color: var(--text-soft);
-        }
-
-        .nav-links-editorial {
-          display: flex;
-          align-items: center;
-          gap: 2.5rem;
-        }
-
-        .nav-link-item {
-          font-size: 0.95rem;
-          font-weight: 600;
-          color: var(--text-muted);
-          text-decoration: none;
-          transition: var(--transition-fast);
-        }
-
-        .nav-link-item:hover {
-          color: var(--primary);
-        }
-
-        .theme-toggle {
-          background: transparent;
-          border: none;
-          color: var(--text-main);
-          cursor: pointer;
-          display: flex;
+        .ph-avatar {
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: var(--pastel-peach);
+          color: var(--pastel-peach-ink);
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: 0.85rem;
+          display: inline-flex;
           align-items: center;
           justify-content: center;
-          padding: 0.5rem;
-          border-radius: 50%;
-          transition: var(--transition-fast);
         }
 
-        .theme-toggle:hover {
-          background: var(--bg-soft);
-          color: var(--primary);
-        }
-
-        .nav-btn-highlight {
-          padding: 0.75rem 1.75rem;
-          background: var(--secondary);
-          color: white;
-          border-radius: var(--radius-full);
-          text-decoration: none;
-          font-size: 0.95rem;
+        .ph-name {
+          font-family: var(--font-display);
           font-weight: 700;
-          transition: var(--transition-smooth);
+          font-size: 1.05rem;
+          color: var(--ink);
         }
 
-        .nav-btn-highlight:hover {
-          background: var(--primary);
-          transform: translateY(-2px);
-          box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
-        }
-
-        /* Mobile Adjustments */
-        .mobile-actions {
-          display: none;
-          align-items: center;
-          gap: 1rem;
-        }
-
-        .nav-mobile-trigger {
-          background: transparent;
-          border: none;
-          color: var(--text-main);
-          cursor: pointer;
-        }
-
-        /* Bottom Nav - The "App" Experience */
-        .mobile-bottom-nav {
-          display: none;
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          background: var(--bg-body);
-          border-top: 1px solid var(--border-light);
-          padding: 0.75rem 0;
-          z-index: 1000;
-          justify-content: space-around;
-          align-items: center;
-          box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
-          backdrop-filter: blur(10px);
-        }
-
-        .bottom-nav-item {
+        .ph-nav {
           display: flex;
-          flex-direction: column;
           align-items: center;
-          gap: 0.25rem;
-          color: var(--text-muted);
-          text-decoration: none;
-          font-size: 0.7rem;
-          font-weight: 700;
-          transition: var(--transition-fast);
+          gap: 0.35rem;
+          background: var(--surface);
+          border: 1px solid var(--line);
+          border-radius: var(--radius-pill);
+          padding: 0.3rem;
         }
 
-        .bottom-nav-item span {
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .ph-link {
+          padding: 0.42rem 1rem;
+          border-radius: var(--radius-pill);
+          font-size: 0.88rem;
+          font-weight: 600;
+          color: var(--ink-secondary);
         }
 
-        .bottom-nav-item:hover, .bottom-nav-item.active {
-          color: var(--primary);
+        .ph-link:hover {
+          background: var(--surface-soft);
+          color: var(--ink);
         }
 
-        .nav-drawer-editorial {
+        .ph-actions {
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+        }
+
+        .ph-icon-btn {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          border: 1px solid var(--line);
+          background: var(--surface);
+          color: var(--ink-secondary);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .ph-icon-btn:hover {
+          border-color: var(--ink);
+          color: var(--ink);
+        }
+
+        .ph-resume-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          height: 38px;
+          padding: 0 1.1rem;
+          border-radius: var(--radius-pill);
+          background: var(--ink);
+          color: var(--bg);
+          font-family: var(--font-display);
+          font-size: 0.86rem;
+          font-weight: 600;
+        }
+
+        .ph-resume-btn:hover {
+          background: var(--accent);
+          color: var(--accent-text);
+        }
+
+        .ph-burger {
+          display: none;
+        }
+
+        .ph-drawer {
           position: fixed;
           inset: 0;
-          background: var(--bg-body);
-          z-index: 2000;
-          padding: 3rem 6%;
-          transform: translateY(-100%);
-          transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-          visibility: hidden;
-          display: none;
-        }
-
-        .nav-drawer-editorial.active {
-          transform: translateY(0);
-          visibility: visible;
+          z-index: 1500;
+          background: var(--bg);
+          padding: 1.5rem 1.5rem 2.5rem;
           display: flex;
           flex-direction: column;
+          justify-content: space-between;
+          transform: translateX(100%);
+          visibility: hidden;
+          transition: transform 0.35s var(--ease), visibility 0.35s;
         }
 
-        .drawer-header {
+        .ph-drawer.open {
+          transform: translateX(0);
+          visibility: visible;
+        }
+
+        .ph-drawer-top {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 5rem;
+          padding-bottom: 1rem;
+          border-bottom: 1px solid var(--line);
         }
 
-        .drawer-logo {
-          font-family: 'Outfit', sans-serif;
-          font-size: 1.8rem;
-          font-weight: 800;
-          color: var(--text-main);
-        }
-
-        .close-btn {
-          background: transparent;
-          border: none;
-          color: var(--text-main);
-          cursor: pointer;
-        }
-
-        .drawer-links {
+        .ph-drawer-links {
           display: flex;
           flex-direction: column;
-          gap: 2rem;
+          gap: 0.75rem;
+          margin: 2rem 0 auto;
         }
 
-        .drawer-links a {
-          font-family: 'Outfit', sans-serif;
-          font-size: 3rem;
+        .ph-drawer-links a {
+          font-family: var(--font-display);
+          font-size: 1.9rem;
           font-weight: 700;
-          color: var(--text-main);
-          text-decoration: none;
-          letter-spacing: -0.02em;
+          padding: 0.5rem 0;
+          color: var(--ink);
         }
 
-        @media (max-width: 900px) {
-          .nav-links-editorial { display: none; }
-          .mobile-actions { display: flex; }
-          .mobile-bottom-nav { display: flex; }
-          .nav-editorial { padding: 1.25rem 6%; }
+        .ph-drawer-foot {
+          display: flex;
+          flex-direction: column;
+          gap: 0.9rem;
+        }
+
+        .ph-drawer-mail {
+          text-align: center;
+          font-size: 0.88rem;
+          color: var(--ink-muted);
+        }
+
+        @media (max-width: 860px) {
+          .ph-nav,
+          .ph-resume-btn {
+            display: none;
+          }
+          .ph-burger {
+            display: inline-flex;
+          }
         }
       `}</style>
     </>

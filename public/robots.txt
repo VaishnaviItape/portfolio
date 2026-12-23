@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vaishnaviitape.com/sitemap.xml
+Sitemap: https://portfolio-dusky-delta-50.vercel.app/sitemap.xml

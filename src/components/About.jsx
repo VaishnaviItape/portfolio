@@ -1,259 +1,292 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
-import { Briefcase, GraduationCap, Calendar, Award } from 'lucide-react';
+
+const expTints = [
+  { bg: 'var(--pastel-peach)', ink: 'var(--pastel-peach-ink)' },
+  { bg: 'var(--pastel-sky)', ink: 'var(--pastel-sky-ink)' },
+  { bg: 'var(--pastel-mint)', ink: 'var(--pastel-mint-ink)' },
+];
 
 const About = () => {
   return (
-    <section id="about" className="about-editorial">
-      <div className="about-wrapper">
-
-        {/* Intro Content */}
-        <div className="about-intro">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="intro-text"
-          >
-            <span className="section-tag">About Me</span>
-            <h2>Bridging <span className="gradient-text">Design</span> and <span className="gradient-text">Performance</span></h2>
-            <p className="lead-text">
-              I am a Frontend Specialist with a passion for building high-fidelity digital interfaces.
-              My approach combines aesthetic precision with technical rigor.
-            </p>
-            <p className="description-text">{profile.bio}</p>
-
-            <div className="experience-stats">
-              <div className="stat-card">
-                <h3>1.5+</h3>
-                <span>Years of Expertise</span>
-              </div>
-              <div className="stat-card">
-                <h3>12+</h3>
-                <span>Projects Shipped</span>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="profile-display"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <div className="image-frame">
-              <img src={profile.imgSrc} alt={`Vaishnavi Itape - ${profile.role}`} />
-              <div className="frame-decoration"></div>
-            </div>
-          </motion.div>
+    <section id="experience" className="section-block exp-warm">
+      <div className="wrap">
+        <div className="exp-intro">
+          <div>
+            <span className="section-label mint">Experience</span>
+            <h2 className="section-title">Where I’ve worked</h2>
+            <p className="section-sub">{profile.summary}</p>
+          </div>
         </div>
 
-        {/* Timeline Section */}
-        <div className="timeline-grid">
-          <div className="timeline-column">
-            <div className="column-header">
-              <Briefcase size={24} className="text-primary" />
-              <h3>Experience</h3>
-            </div>
-            <div className="timeline-items">
-              {profile.workExperience.map((work, i) => (
-                <motion.div
-                  className="timeline-card"
-                  key={`work-${i}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <span className="time-period">{work.duration}</span>
-                  <h4>{work.role}</h4>
-                  <span className="location">{work.company}</span>
-                </motion.div>
-              ))}
-            </div>
+        <div className="exp-cards">
+          {profile.workExperience.map((job, idx) => {
+            const tint = expTints[idx % expTints.length];
+            return (
+              <motion.article
+                key={`${job.company}-${idx}`}
+                className="exp-card"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                viewport={{ once: true }}
+              >
+                <div className="exp-card-head">
+                  <div>
+                    <span
+                      className="exp-badge"
+                      style={{ background: tint.bg, color: tint.ink }}
+                    >
+                      {job.duration} · {job.type}
+                    </span>
+                    <h3>{job.role}</h3>
+                    <p className="exp-company">{job.company}</p>
+                  </div>
+                </div>
+
+                <ul className="exp-list">
+                  {job.highlights.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.detail}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="exp-tags">
+                  {job.tech.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        {/* Education & Certifications */}
+        <div className="cred-grid">
+          <div className="cred-box sky-box">
+            <span className="cred-kicker">Education</span>
+            {profile.education.map((edu) => (
+              <div key={edu.degree} className="cred-entry">
+                <div className="cred-row">
+                  <span>{edu.year}</span>
+                  <strong>{edu.score}</strong>
+                </div>
+                <h4>{edu.degree}</h4>
+                <p>{edu.institution}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="timeline-column">
-            <div className="column-header">
-              <GraduationCap size={24} className="text-accent" />
-              <h3>Education</h3>
+          <div className="cred-box lavender-box">
+            <span className="cred-kicker">Certifications &amp; Training</span>
+            {profile.certifications.map((cert) => (
+              <div key={cert.title} className="cred-entry compact">
+                <span className="cred-date">{cert.date}</span>
+                <h4>{cert.title}</h4>
+                <p>{cert.issuer}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="cred-box blush-box">
+            <span className="cred-kicker">Languages &amp; Location</span>
+            <div className="cred-entry">
+              <h4>Languages</h4>
+              <div className="lang-row">
+                {profile.languages.map((l) => (
+                  <span key={l} className="white-pill">{l}</span>
+                ))}
+              </div>
             </div>
-            <div className="timeline-items">
-              {profile.education.map((edu, i) => (
-                <motion.div
-                  className="timeline-card"
-                  key={`edu-${i}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <span className="time-period">{edu.year}</span>
-                  <h4>{edu.degree}</h4>
-                  <span className="location">{edu.institution}</span>
-                </motion.div>
-              ))}
+            <div className="cred-entry">
+              <h4>Based In</h4>
+              <p>{profile.location}</p>
+            </div>
+            <div className="cred-entry">
+              <h4>Core Focus</h4>
+              <p>Full Stack Web, ERP Platforms, RBAC Workflows &amp; React Native (Expo)</p>
             </div>
           </div>
         </div>
       </div>
 
       <style>{`
-                .about-editorial {
-                    padding: 8rem 6%;
-                    position: relative;
-                }
+        .exp-warm {
+          background: var(--surface-soft);
+        }
 
-                .about-wrapper {
-                    max-width: 1200px;
-                    margin: 0 auto;
-                }
+        .exp-intro {
+          margin-bottom: 2.5rem;
+        }
 
-                .about-intro {
-                    display: grid;
-                    grid-template-columns: 1.2fr 0.8fr;
-                    gap: 6rem;
-                    align-items: center;
-                    margin-bottom: 8rem;
-                }
+        .exp-cards {
+          display: flex;
+          flex-direction: column;
+          gap: 1.25rem;
+          margin-bottom: 2.5rem;
+        }
 
-                .intro-text h2 {
-                    font-size: 3.5rem;
-                    margin-bottom: 2rem;
-                }
+        .exp-card {
+          background: var(--surface);
+          border: 1px solid var(--line);
+          border-radius: var(--radius-lg);
+          padding: 2rem;
+          transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+        }
 
-                .lead-text {
-                    font-size: 1.25rem;
-                    font-weight: 500;
-                    color: var(--text-main);
-                    margin-bottom: 1.5rem;
-                    line-height: 1.5;
-                }
+        .exp-card:hover {
+          transform: translateY(-2px);
+          box-shadow: var(--shadow-soft);
+        }
 
-                .description-text {
-                    color: var(--text-muted);
-                    font-size: 1.1rem;
-                    line-height: 1.7;
-                    margin-bottom: 3rem;
-                }
+        .exp-badge {
+          display: inline-block;
+          font-size: 0.76rem;
+          font-weight: 700;
+          padding: 0.28rem 0.8rem;
+          border-radius: var(--radius-pill);
+          margin-bottom: 0.65rem;
+        }
 
-                .experience-stats {
-                    display: flex;
-                    gap: 3rem;
-                }
+        .exp-card-head h3 {
+          font-size: 1.35rem;
+          margin-bottom: 0.15rem;
+        }
 
-                .stat-card h3 {
-                    font-size: 2.5rem;
-                    color: var(--primary);
-                    margin-bottom: 0.5rem;
-                }
+        .exp-company {
+          font-size: 0.96rem;
+          font-weight: 600;
+          color: var(--ink-muted);
+          margin-bottom: 1.15rem;
+        }
 
-                .stat-card span {
-                    font-size: 0.9rem;
-                    font-weight: 700;
-                    text-transform: uppercase;
-                    letter-spacing: 0.1em;
-                    color: var(--text-soft);
-                }
+        .exp-list {
+          padding-left: 1.2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.55rem;
+          color: var(--ink-secondary);
+          font-size: 0.95rem;
+          margin-bottom: 1.35rem;
+        }
 
-                .profile-display {
-                    position: relative;
-                }
+        .exp-list strong {
+          color: var(--ink);
+        }
 
-                .image-frame {
-                    position: relative;
-                    border-radius: var(--radius-lg);
-                    overflow: hidden;
-                    aspect-ratio: 4/5;
-                    box-shadow: var(--shadow-xl);
-                }
+        .exp-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.45rem;
+        }
 
-                .image-frame img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                }
+        .exp-tags span {
+          font-size: 0.78rem;
+          font-weight: 600;
+          padding: 0.3rem 0.75rem;
+          border-radius: var(--radius-pill);
+          background: var(--surface-soft);
+          color: var(--ink-secondary);
+        }
 
-                .frame-decoration {
-                    position: absolute;
-                    inset: 0;
-                    border: 12px solid white;
-                    border-radius: var(--radius-lg);
-                    pointer-events: none;
-                }
+        /* Pastel Credential Cards */
+        .cred-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
 
-                .timeline-grid {
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 4rem;
-                }
+        .cred-box {
+          border-radius: var(--radius-lg);
+          padding: 1.75rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
 
-                .column-header {
-                    display: flex;
-                    align-items: center;
-                    gap: 1rem;
-                    margin-bottom: 3rem;
-                }
+        .sky-box { background: var(--pastel-sky); color: var(--pastel-sky-ink); }
+        .lavender-box { background: var(--pastel-lavender); color: var(--pastel-lavender-ink); }
+        .blush-box { background: var(--pastel-blush); color: var(--pastel-blush-ink); }
 
-                .column-header h3 {
-                    font-size: 1.75rem;
-                }
+        .cred-kicker {
+          font-family: var(--font-display);
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          opacity: 0.85;
+        }
 
-                .timeline-items {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 2rem;
-                }
+        .cred-entry {
+          padding-top: 0.85rem;
+          border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
 
-                .timeline-card {
-                    background: var(--bg-card);
-                    padding: 2rem;
-                    border-radius: var(--radius-md);
-                    border: 1px solid var(--border-light);
-                    transition: var(--transition-smooth);
-                    position: relative;
-                }
+        [data-theme='dark'] .cred-entry {
+          border-top-color: rgba(255, 255, 255, 0.12);
+        }
 
-                .timeline-card:hover {
-                    border-color: var(--primary);
-                    box-shadow: var(--shadow-lg);
-                    transform: translateX(10px);
-                }
+        .cred-entry.compact {
+          padding-top: 0.65rem;
+        }
 
-                .time-period {
-                    display: block;
-                    font-size: 0.85rem;
-                    font-weight: 800;
-                    color: var(--primary);
-                    margin-bottom: 0.5rem;
-                    text-transform: uppercase;
-                    letter-spacing: 0.05em;
-                }
+        .cred-row {
+          display: flex;
+          justify-content: space-between;
+          font-size: 0.78rem;
+          font-weight: 700;
+          margin-bottom: 0.2rem;
+        }
 
-                .timeline-card h4 {
-                    font-size: 1.25rem;
-                    margin-bottom: 0.5rem;
-                }
+        .cred-date {
+          display: block;
+          font-size: 0.74rem;
+          font-weight: 700;
+          opacity: 0.8;
+          margin-bottom: 0.15rem;
+        }
 
-                .location {
-                    color: var(--text-muted);
-                    font-weight: 500;
-                }
+        .cred-entry h4 {
+          font-size: 0.98rem;
+          color: inherit;
+          margin-bottom: 0.12rem;
+        }
 
-                @media (max-width: 900px) {
-                    .about-intro {
-                        grid-template-columns: 1fr;
-                        gap: 4rem;
-                    }
-                    .timeline-grid {
-                        grid-template-columns: 1fr;
-                    }
-                    .intro-text h2 { font-size: 2.5rem; }
-                }
-            `}</style>
+        .cred-entry p {
+          font-size: 0.86rem;
+          opacity: 0.9;
+        }
+
+        .lang-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.45rem;
+          margin-top: 0.35rem;
+        }
+
+        .white-pill {
+          font-size: 0.78rem;
+          font-weight: 700;
+          padding: 0.25rem 0.7rem;
+          border-radius: var(--radius-pill);
+          background: rgba(255, 255, 255, 0.65);
+        }
+
+        [data-theme='dark'] .white-pill {
+          background: rgba(255, 255, 255, 0.12);
+        }
+
+        @media (max-width: 920px) {
+          .cred-grid {
+            grid-template-columns: 1fr;
+          }
+          .exp-card {
+            padding: 1.5rem;
+          }
+        }
+      `}</style>
     </section>
   );
 };

@@ -1,147 +1,103 @@
 import React from 'react';
+import { Heart, ArrowUp } from 'lucide-react';
 import { profile } from '../data/profile';
-import { Github, Linkedin, Twitter, Heart } from 'lucide-react';
 
 const Footer = () => {
-    return (
-        <footer className="footer-editorial">
-            <div className="footer-container">
-                <div className="footer-top">
-                    <div className="footer-brand">
-                        <span className="footer-logo">V. ITAPE</span>
-                        <p>Building Digital Excellence</p>
-                    </div>
+  return (
+    <footer className="warm-footer">
+      <div className="wrap wf-inner">
+        <div className="wf-brand">
+          <strong>{profile.name}</strong>
+          <span>{profile.role}</span>
+        </div>
 
-                    <div className="footer-nav">
-                        <a href="#home">Intro</a>
-                        <a href="#about">About</a>
-                        <a href="#projects">Work</a>
-                        <a href="#contact">Contact</a>
-                    </div>
+        <nav className="wf-nav" aria-label="Footer navigation">
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-                    <div className="footer-socials">
-                        <a href={profile.social.github} target="_blank" rel="noopener noreferrer"><Github size={20} /></a>
-                        <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={20} /></a>
-                        <a href="#"><Twitter size={20} /></a>
-                    </div>
-                </div>
+        <div className="wf-right">
+          <span>
+            Made with <Heart size={13} fill="currentColor" style={{ color: 'var(--accent)', verticalAlign: '-2px' }} /> in Sangli
+          </span>
+          <a href="#home" className="wf-top" aria-label="Back to top">
+            <ArrowUp size={15} />
+          </a>
+        </div>
+      </div>
 
-                <div className="footer-bottom">
-                    <p>© {new Date().getFullYear()} Designed & Developed by Vaishnavi Itape</p>
-                    <div className="made-with">
-                        <span>Made with</span>
-                        <Heart size={14} className="text-accent" fill="currentColor" />
-                        <span>in India</span>
-                    </div>
-                </div>
-            </div>
+      <style>{`
+        .warm-footer {
+          border-top: 1px solid var(--line);
+          padding: 2rem 0 2.5rem;
+          background: var(--bg);
+        }
 
-            <style>{`
-                .footer-editorial {
-                    background: var(--bg-soft);
-                    border-top: 1px solid var(--border-light);
-                    padding: 6rem 6% 3rem;
-                }
+        .wf-inner {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 1.25rem;
+        }
 
-                .footer-container {
-                    max-width: 1200px;
-                    margin: 0 auto;
-                }
+        .wf-brand {
+          display: flex;
+          flex-direction: column;
+        }
 
-                .footer-top {
-                    display: grid;
-                    grid-template-columns: 1fr 1fr 1fr;
-                    align-items: center;
-                    margin-bottom: 5rem;
-                }
+        .wf-brand strong {
+          font-family: var(--font-display);
+          font-size: 1rem;
+        }
 
-                .footer-brand .footer-logo {
-                    font-size: 1.5rem;
-                    font-weight: 800;
-                    letter-spacing: -0.02em;
-                    color: var(--text-main);
-                    display: block;
-                    margin-bottom: 0.5rem;
-                }
+        .wf-brand span {
+          font-size: 0.8rem;
+          color: var(--ink-muted);
+        }
 
-                .footer-brand p {
-                    color: var(--text-soft);
-                    font-size: 0.9rem;
-                    font-weight: 500;
-                }
+        .wf-nav {
+          display: flex;
+          gap: 1.5rem;
+          flex-wrap: wrap;
+          font-size: 0.88rem;
+          font-weight: 600;
+          color: var(--ink-secondary);
+        }
 
-                .footer-nav {
-                    display: flex;
-                    justify-content: center;
-                    gap: 3rem;
-                }
+        .wf-nav a:hover {
+          color: var(--accent);
+        }
 
-                .footer-nav a {
-                    font-size: 0.95rem;
-                    font-weight: 600;
-                    color: var(--text-muted);
-                    transition: var(--transition-fast);
-                }
+        .wf-right {
+          display: flex;
+          align-items: center;
+          gap: 0.85rem;
+          font-size: 0.82rem;
+          color: var(--ink-muted);
+        }
 
-                .footer-nav a:hover {
-                    color: var(--primary);
-                }
+        .wf-top {
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          border: 1px solid var(--line);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--ink);
+        }
 
-                .footer-socials {
-                    display: flex;
-                    justify-content: flex-end;
-                    gap: 2rem;
-                }
-
-                .footer-socials a {
-                    color: var(--text-muted);
-                    transition: var(--transition-fast);
-                }
-
-                .footer-socials a:hover {
-                    color: var(--primary);
-                    transform: translateY(-3px);
-                }
-
-                .footer-bottom {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    padding-top: 3rem;
-                    border-top: 1px solid var(--border-light);
-                    color: var(--text-soft);
-                    font-size: 0.9rem;
-                    font-weight: 500;
-                }
-
-                .made-with {
-                    display: flex;
-                    align-items: center;
-                    gap: 0.5rem;
-                }
-
-                @media (max-width: 900px) {
-                    .footer-top {
-                        grid-template-columns: 1fr;
-                        gap: 3rem;
-                        text-align: center;
-                    }
-                    .footer-nav {
-                        flex-direction: column;
-                        gap: 1.5rem;
-                    }
-                    .footer-socials {
-                        justify-content: center;
-                    }
-                    .footer-bottom {
-                        flex-direction: column;
-                        gap: 1.5rem;
-                        text-align: center;
-                    }
-                }
-            `}</style>
-        </footer>
-    );
+        .wf-top:hover {
+          background: var(--accent);
+          border-color: var(--accent);
+          color: var(--accent-text);
+        }
+      `}</style>
+    </footer>
+  );
 };
 
 export default Footer;
